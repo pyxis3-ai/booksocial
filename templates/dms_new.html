@@ -14,10 +14,16 @@
 </div>
 <div id="peoplelist" class="list">
   {% if not users %}
-  <div class="empty">{{ "No matches." if q else "Follow people to start a conversation, or search above." }}</div>
+  <div class="empty">
+    {{ "No matches." if q else "Follow people to start a conversation, or search
+    above." }}
+  </div>
   {% else %}{% for usr in users %}
   <a class="row tap" href="{{ url_for('dm', username=usr['username']) }}">
-    <span class="avatar">{% if usr['avatar'] %}<img src="{{ usr['avatar'] }}" alt="" />{% else %}{{ usr['username'][0]|upper }}{% endif %}</span>
+    <span class="avatar"
+      >{% if usr['avatar'] %}<img src="{{ usr['avatar'] }}" alt="" />{% else
+      %}{{ usr['username'][0]|upper }}{% endif %}</span
+    >
     <span class="grow">
       <b>{{ usr['display_name'] or usr['username'] }}</b>
       <div class="m">@{{ usr['username'] }}</div>

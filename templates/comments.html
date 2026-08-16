@@ -2,7 +2,8 @@
 <div class="comments clist">
   {% if not comments %}
   <div class="empty">Be the first to comment.</div>
-  {% else %}{% for c in comments %}{% include "partials/comment.html" %}{% endfor %}{% endif %}
+  {% else %}{% for c in comments %}{% include "partials/comment.html" %}{%
+  endfor %}{% endif %}
 </div>
 {% if g.user %}
 <form
@@ -14,8 +15,18 @@
   hx-on::after-request="this.reset();document.getElementById('parent').value='';document.querySelector('.clist .empty')?.remove()"
 >
   <input type="hidden" name="parent_id" id="parent" />
-  <input class="input" name="body" id="cbody" placeholder="Add a comment…" required maxlength="500" autofocus />
-  <button class="btn primary" type="submit" aria-label="Post">{% include "icons/send.svg" %}</button>
+  <input
+    class="input"
+    name="body"
+    id="cbody"
+    placeholder="Add a comment…"
+    required
+    maxlength="500"
+    autofocus
+  />
+  <button class="btn primary" type="submit" aria-label="Post">
+    {% include "icons/send.svg" %}
+  </button>
 </form>
 <script>
   function reply(cid, name) {

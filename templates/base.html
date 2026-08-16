@@ -2,18 +2,35 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"
+    />
     <title>booksocial</title>
-    <meta name="description" content="A quiet place to share books and read together." />
+    <meta
+      name="description"
+      content="A quiet place to share books and read together."
+    />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
+    <meta
+      name="theme-color"
+      content="#f6f1e7"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#1c1714"
+      media="(prefers-color-scheme: dark)"
+    />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Pacifico&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap"
     />
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia' font-size='40' fill='%23e85d3c' font-weight='700'%3Eb%3C/text%3E%3C/svg%3E"
@@ -34,16 +51,37 @@
     <div class="app">
       {% block topbar %}
       <header class="bar top">
-        <span class="hl"><a class="brand" href="{{ url_for('home') }}" data-direct>booksocial</a></span
+        <span class="hl"
+          ><a class="brand" href="{{ url_for('home') }}" data-direct
+            >booksocial</a
+          ></span
         ><span class="title"></span
         ><span class="hr"
-          ><a class="btn" href="{{ url_for('reels') }}" data-direct aria-label="Reading reels">{% include "icons/reels.svg" %}</a>{% if g.user %}<a
+          ><a
+            class="btn"
+            href="{{ url_for('reels') }}"
+            data-direct
+            aria-label="Reading reels"
+            >{% include "icons/reels.svg" %}</a
+          >{% if g.user %}<a
             class="btn"
             href="{{ url_for('clubs') }}"
             aria-label="Clubs"
             >{% include "icons/users.svg" %}</a
-          ><a class="btn" href="{{ url_for('dms') }}" aria-label="Messages">{% include "icons/comment.svg" %}{% if unread_dm %}<span class="dot"></span>{% endif %}</a
-          ><a class="btn" href="{{ url_for('notifications') }}" aria-label="Notifications">{% include "icons/bell.svg" %}{% if unread_count %}<span class="dot"></span>{% endif %}</a>{% endif %}</span
+          ><a class="btn" href="{{ url_for('dms') }}" aria-label="Messages"
+            >{% include "icons/comment.svg" %}{% if unread_dm %}<span
+              class="dot"
+            ></span
+            >{% endif %}</a
+          ><a
+            class="btn"
+            href="{{ url_for('notifications') }}"
+            aria-label="Notifications"
+            >{% include "icons/bell.svg" %}{% if unread_count %}<span
+              class="dot"
+            ></span
+            >{% endif %}</a
+          >{% endif %}</span
         >
       </header>
       {% endblock %} {% if not g.user %}
@@ -68,17 +106,67 @@
         "
       >
         <div style="flex: 1; min-width: 0">
-          <div style="font-weight: 700; color: #1c1117; font-size: 14.5px; line-height: 1.2">Join booksocial</div>
-          <div style="color: #8a7680; font-size: 12.5px; margin-top: 2px; line-height: 1.3">Follow readers, like passages, and share what you read.</div>
+          <div
+            style="
+              font-weight: 700;
+              color: #1c1117;
+              font-size: 14.5px;
+              line-height: 1.2;
+            "
+          >
+            Join booksocial
+          </div>
+          <div
+            style="
+              color: #8a7680;
+              font-size: 12.5px;
+              margin-top: 2px;
+              line-height: 1.3;
+            "
+          >
+            Follow readers, like passages, and share what you read.
+          </div>
         </div>
-        <a href="{{ sso_register }}" style="background: #e0566e; color: #fff; border-radius: 11px; padding: 9px 15px; font-weight: 700; font-size: 13.5px; text-decoration: none; white-space: nowrap"
+        <a
+          href="{{ sso_register }}"
+          style="
+            background: #e0566e;
+            color: #fff;
+            border-radius: 11px;
+            padding: 9px 15px;
+            font-weight: 700;
+            font-size: 13.5px;
+            text-decoration: none;
+            white-space: nowrap;
+          "
           >Sign up</a
         >
-        <a href="{{ sso_login }}" style="color: #e0566e; font-weight: 600; font-size: 13px; text-decoration: none; white-space: nowrap">Log in</a>
+        <a
+          href="{{ sso_login }}"
+          style="
+            color: #e0566e;
+            font-weight: 600;
+            font-size: 13px;
+            text-decoration: none;
+            white-space: nowrap;
+          "
+          >Log in</a
+        >
         <button
           onclick="document.getElementById('joincard').remove()"
           aria-label="Dismiss"
-          style="position: absolute; top: 6px; right: 9px; border: 0; background: none; color: #c7b9bf; font-size: 17px; line-height: 1; cursor: pointer; padding: 2px"
+          style="
+            position: absolute;
+            top: 6px;
+            right: 9px;
+            border: 0;
+            background: none;
+            color: #c7b9bf;
+            font-size: 17px;
+            line-height: 1;
+            cursor: pointer;
+            padding: 2px;
+          "
         >
           &times;
         </button>
@@ -86,14 +174,35 @@
       {% endif %}
       <main id="main">{% block content %}{% endblock %}</main>
       <nav class="bar tab">
-        <a class="btn" href="{{ url_for('home') }}" data-direct aria-label="Home">{% include "icons/home.svg" %}</a>
-        <a class="btn" href="{{ url_for('search') }}" aria-label="Search">{% include "icons/search.svg" %}</a>
-        <a class="btn" href="{{ url_for('new_book') }}" aria-label="New post">{% include "icons/plus.svg" %}</a>
-        <a class="btn" href="{{ url_for('saved') }}" aria-label="Saved">{% include "icons/bookmark.svg" %}</a>
-        {% if g.user %}<a class="avatar" href="{{ url_for('profile', username=g.user['username']) }}" aria-label="Your profile" data-l="{{ (g.user['display_name'] or g.user['username'])[0]|upper }}"
-          >{% if g.user['avatar'] %}<img src="{{ g.user['avatar'] }}" alt="" />{% endif %}</a
+        <a
+          class="btn"
+          href="{{ url_for('home') }}"
+          data-direct
+          aria-label="Home"
+          >{% include "icons/home.svg" %}</a
         >
-        {% else %}<a class="btn" href="{{ sso_login }}" aria-label="Sign in">{% include "icons/user-plus.svg" %}</a>{% endif %}
+        <a class="btn" href="{{ url_for('search') }}" aria-label="Search"
+          >{% include "icons/search.svg" %}</a
+        >
+        <a class="btn" href="{{ url_for('new_book') }}" aria-label="New post"
+          >{% include "icons/plus.svg" %}</a
+        >
+        <a class="btn" href="{{ url_for('saved') }}" aria-label="Saved"
+          >{% include "icons/bookmark.svg" %}</a
+        >
+        {% if g.user %}<a
+          class="avatar"
+          href="{{ url_for('profile', username=g.user['username']) }}"
+          aria-label="Your profile"
+          data-l="{{ (g.user['display_name'] or g.user['username'])[0]|upper }}"
+          >{% if g.user['avatar'] %}<img
+            src="{{ g.user['avatar'] }}"
+            alt=""
+          />{% endif %}</a
+        >
+        {% else %}<a class="btn" href="{{ sso_login }}" aria-label="Sign in"
+          >{% include "icons/user-plus.svg" %}</a
+        >{% endif %}
       </nav>
     </div>
     <div id="sheets" class="sheets" aria-hidden="true">
@@ -164,7 +273,12 @@
       function pd(e) {
         const y = (e.touches ? e.touches[0] : e).clientY;
         if (e.target !== Hd && Sb.scrollTop > 0) return;
-        dr = { y0: y, t0: performance.now(), lastY: y, lastT: performance.now() };
+        dr = {
+          y0: y,
+          t0: performance.now(),
+          lastY: y,
+          lastT: performance.now(),
+        };
         Sh.classList.add("dragging");
       }
       function pm(e) {
@@ -173,7 +287,10 @@
           dy = y - dr.y0;
         dr.lastY = y;
         dr.lastT = performance.now();
-        Sh.style.transform = dy <= 0 ? `translateX(-50%) translateY(${dy * 0.3}px)` : `translateX(-50%) translateY(${dy}px)`;
+        Sh.style.transform =
+          dy <= 0
+            ? `translateX(-50%) translateY(${dy * 0.3}px)`
+            : `translateX(-50%) translateY(${dy}px)`;
         if (dy > 0 && e.cancelable) e.preventDefault();
       }
       function pu() {
@@ -201,9 +318,17 @@
 
       document.addEventListener("click", (e) => {
         const a = e.target.closest("a");
-        if (!a || !a.href || a.target || a.hasAttribute("data-direct") || a.getAttribute("onclick")) return;
+        if (
+          !a ||
+          !a.href ||
+          a.target ||
+          a.hasAttribute("data-direct") ||
+          a.getAttribute("onclick")
+        )
+          return;
         const u = new URL(a.href, location.href);
-        if (u.origin !== location.origin || u.pathname.startsWith("/uploads/")) return;
+        if (u.origin !== location.origin || u.pathname.startsWith("/uploads/"))
+          return;
         e.preventDefault();
         openSheet(u.pathname + u.search);
       });

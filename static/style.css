@@ -1455,7 +1455,12 @@ body:has(.bar.foot) .bar.tab {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.15) 38%, rgba(0, 0, 0, 0.88));
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.5),
+    rgba(0, 0, 0, 0.15) 38%,
+    rgba(0, 0, 0, 0.88)
+  );
 }
 .reel-tap {
   position: relative;

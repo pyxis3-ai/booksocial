@@ -1,1 +1,5 @@
-<div class="msg {{ 'mine' if m['user_id'] == me_id else 'theirs' }}"><b style="display: block; font-size: 11px; opacity: 0.7; font-weight: 600">{{ m['username'] }}</b>{{ m['body'] }}</div>
+<div class="msg {{ 'mine' if m['user_id'] == me_id else 'theirs' }}">
+  <b style="display: block; font-size: 11px; opacity: 0.7; font-weight: 600"
+    >{{ m['username'] }}</b
+  >{{ m['body'] }}
+</div>

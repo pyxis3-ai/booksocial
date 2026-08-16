@@ -1,5 +1,8 @@
 <div class="comment{{ ' reply' if c['parent_id'] }}" id="c-{{ c['id'] }}">
-  <a href="{{ url_for('profile', username=c['username']) }}"><b>{{ c['username'] }}</b></a> {{ c['body']|mentions|safe }}<button
+  <a href="{{ url_for('profile', username=c['username']) }}"
+    ><b>{{ c['username'] }}</b></a
+  >
+  {{ c['body']|mentions|safe }}<button
     class="cbtn"
     onclick="reply({{ c['id'] }},'{{ c['username'] }}')"
     aria-label="Reply"

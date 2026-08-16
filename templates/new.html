@@ -1,11 +1,32 @@
 {% extends layout %} {% block content %}
-<form id="np" method="post" action="{{ url_for('new_book') }}" enctype="multipart/form-data">
-  <textarea class="md" name="body_md" placeholder="# Title&#10;&#10;Your story in markdown… #tag it&#10;&#10;Or upload an EPUB ↓" autofocus></textarea>
-  <input id="fileinput" type="file" name="file" accept=".md,.txt,.epub" hidden onchange="this.form.submit()" />
+<form
+  id="np"
+  method="post"
+  action="{{ url_for('new_book') }}"
+  enctype="multipart/form-data"
+>
+  <textarea
+    class="md"
+    name="body_md"
+    placeholder="# Title&#10;&#10;Your story in markdown… #tag it&#10;&#10;Or upload an EPUB ↓"
+    autofocus
+  ></textarea>
+  <input
+    id="fileinput"
+    type="file"
+    name="file"
+    accept=".md,.txt,.epub"
+    hidden
+    onchange="this.form.submit()"
+  />
 </form>
 <div class="bar foot">
-  <label class="btn" for="fileinput" aria-label="Upload EPUB">{% include "icons/upload.svg" %}</label>
+  <label class="btn" for="fileinput" aria-label="Upload EPUB"
+    >{% include "icons/upload.svg" %}</label
+  >
   <span class="grow"></span>
-  <button class="btn primary" type="submit" form="np" aria-label="Share post">{% include "icons/check.svg" %}</button>
+  <button class="btn primary" type="submit" form="np" aria-label="Share post">
+    {% include "icons/check.svg" %}
+  </button>
 </div>
 {% endblock %}
