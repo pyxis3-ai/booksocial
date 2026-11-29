@@ -60,6 +60,8 @@ def init_db():
     c = connect(); c.executescript((BASE / "schema.sql").read_text())
     c.commit(); c.close()
 
+init_db()
+
 @app.before_request
 def _load_user():
     h = request.headers
@@ -860,5 +862,4 @@ def _err(e):
     return render_template("error.html", code=e.code, msg={401:"Sign in.",403:"Not yours.",404:"Not found."}.get(e.code,"")), e.code
 
 if __name__ == "__main__":
-    init_db()
     app.run(host=os.environ.get("HOST", "127.0.0.1"), port=int(os.environ.get("PORT", 5050)), debug=DEV)

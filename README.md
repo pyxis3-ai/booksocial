@@ -94,7 +94,7 @@ Data model centers on `users`, `books` (with `chapters` and `paragraphs`), and t
 
 | Layer      | Choice                     |
 | ---------- | -------------------------- |
-| Server     | Flask                      |
+| Server     | Flask, served by gunicorn  |
 | Database   | SQLite (WAL, foreign keys) |
 | EPUB       | ebooklib + BeautifulSoup   |
 | Sanitizing | bleach                     |
