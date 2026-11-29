@@ -7,10 +7,8 @@ TAGS = "p br strong em b i u blockquote pre code h1 h2 h3 h4 h5 h6 ul ol li a im
 ATTRS = {"a": ["href", "title", "rel"], "img": ["src", "alt", "title", "loading"]}
 BLOCKS = {"p", "h1", "h2", "h3", "h4", "h5", "h6", "blockquote", "pre", "ul", "ol", "figure"}
 
-
 def sanitize(html):
     return re.sub(r"<img ", '<img loading="lazy" ', bleach.clean(html, tags=TAGS, attributes=ATTRS, strip=True))
-
 
 def _para(el):
     txt = el.get_text(" ", strip=True) if hasattr(el, "get_text") else ""
@@ -19,7 +17,6 @@ def _para(el):
         return None
     h = sanitize(str(el)) if (el.name in BLOCKS or is_img or el.name == "hr") else f"<p>{sanitize(str(el))}</p>"
     return {"html": h, "plain": txt}
-
 
 def html_paragraphs(html):
     soup = BeautifulSoup(html, "html.parser")
@@ -32,7 +29,6 @@ def html_paragraphs(html):
         if (p := _para(el)):
             out.append(p)
     return out
-
 
 def split_soup(soup):
     chapters, title, paras = [], None, []
@@ -49,7 +45,6 @@ def split_soup(soup):
     if paras or title:
         chapters.append((title, paras))
     return chapters
-
 
 def parse_markdown(text):
     return split_soup(BeautifulSoup(md.markdown(text, extensions=["extra", "sane_lists"]), "html.parser")) or [(None, [])]
