@@ -1631,3 +1631,14 @@ body:has(.bar.foot) .bar.tab {
 .row.danger svg {
   stroke: var(--red);
 }
+
+@media (pointer: coarse) {
+  input,
+  textarea,
+  select,
+  .input,
+  .md,
+  .body input.note {
+    font-size: 16px;
+  }
+}
