@@ -939,7 +939,7 @@ body:has(.bar.foot) .bar.tab {
     background 120ms,
     box-shadow 120ms;
   -webkit-tap-highlight-color: rgba(232, 93, 60, 0.15);
-  touch-action: manipulation;
+  touch-action: pan-x pan-y;
 }
 .body .para:active {
   background: rgba(232, 93, 60, 0.06);
@@ -1632,13 +1632,6 @@ body:has(.bar.foot) .bar.tab {
   stroke: var(--red);
 }
 
-@media (pointer: coarse) {
-  input,
-  textarea,
-  select,
-  .input,
-  .md,
-  .body input.note {
-    font-size: 16px;
-  }
+html {
+  touch-action: pan-x pan-y;
 }
