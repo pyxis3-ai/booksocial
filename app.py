@@ -223,6 +223,8 @@ def parse_epub(fs, bid):
                     if c.lower() in images: tgt = images[c.lower()]; break
             if tgt: img["src"] = tgt
             else: img.decompose()
+        for link in soup.find_all("a", href=True):
+            if not re.match(r"(https?|mailto):", link["href"], re.I): link.unwrap()
         h = soup.find(["h1","h2","h3"])
         title = (h.get_text(" ", strip=True)[:200] or None) if h else None
         if h: h.decompose()
