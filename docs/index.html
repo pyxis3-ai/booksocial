@@ -43,7 +43,6 @@
       h1,
       h2,
       h3,
-      h4,
       p,
       li,
       dd,
@@ -51,9 +50,8 @@
       figcaption {
         text-wrap: pretty;
       }
-      h1 > em,
-      h1 > span {
-        white-space: nowrap;
+      h1 > em {
+        display: inline-block;
       }
       body {
         background: var(--bg);
@@ -281,7 +279,7 @@
         <div>
           <div class="brand">booksocial</div>
           <span class="eyebrow">your books, your people, your server</span>
-          <h1>Doomscrolling, but you <em>finish books</em>.</h1>
+          <h1>Doomscrolling, but you <em>finish books.</em></h1>
           <p class="lede">
             Swipe through book passages the way you scroll reels - and the moment one hooks you, tap and you're reading. Upload an EPUB and it becomes a post you read right in the feed; then follow
             readers, highlight passages, and start clubs.
