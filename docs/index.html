@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
-    <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#17131b" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#fcfafa" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://booksocial.pyxis3.ai/" />
@@ -19,14 +19,15 @@
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
     <style>
       :root {
-        --bg: #17131b;
-        --panel: #221b28;
-        --line: #352b3d;
-        --text: #f3edf4;
-        --muted: #a99bb0;
-        --rose: #e0566e;
-        --rose2: #f0846f;
-        --gold: #e8b04b;
+        --bg: #fcfafa;
+        --panel: #f8f1f3;
+        --line: #ecdfe3;
+        --text: #241a22;
+        --muted: #6b5a66;
+        --rose: #c0304d;
+        --rose-deep: #a32640;
+        --rose-soft: #f6c9d1;
+        --gold-soft: #f6dfae;
         --serif: "Fraunces", Georgia, serif;
         --sans: "Inter", system-ui, sans-serif;
       }
@@ -91,7 +92,7 @@
         inset: 0 0 auto;
         height: 480px;
         z-index: -1;
-        background: radial-gradient(60% 70% at 20% 10%, rgba(224, 86, 110, 0.16), transparent 70%), radial-gradient(50% 60% at 90% 0, rgba(232, 176, 75, 0.12), transparent 70%);
+        background: radial-gradient(60% 70% at 20% 10%, rgba(224, 86, 110, 0.1), transparent 70%), radial-gradient(50% 60% at 90% 0, rgba(232, 176, 75, 0.12), transparent 70%);
       }
       .hero-grid {
         display: grid;
@@ -133,13 +134,14 @@
       }
       .btn {
         text-decoration: none;
-        background: #c93f5a;
-        border: 1px solid #c93f5a;
+        background: var(--rose);
+        border: 1px solid var(--rose);
         transition: transform 0.15s;
       }
       .btn:hover {
         transform: translateY(-1px);
-        background: var(--rose2);
+        background: var(--rose-deep);
+        border-color: var(--rose-deep);
       }
       .btn.ghost {
         background: transparent;
@@ -159,7 +161,7 @@
       .hero img {
         width: 300px;
         max-width: 100%;
-        box-shadow: 0 36px 70px -34px rgba(0, 0, 0, 0.7);
+        box-shadow: 0 36px 70px -34px rgba(36, 26, 34, 0.3);
       }
 
       section {
@@ -196,8 +198,8 @@
       }
       .donate {
         gap: 9px;
-        background: linear-gradient(90deg, var(--rose), var(--gold));
-        color: #1a0f12;
+        background: linear-gradient(90deg, var(--rose-soft), var(--gold-soft));
+        color: var(--text);
         padding: 12px 22px;
         font-weight: 700;
         margin-top: 8px;
@@ -231,7 +233,7 @@
         flex: none;
         width: 240px;
         margin: 0 4px;
-        box-shadow: 0 34px 64px -30px rgba(0, 0, 0, 0.75);
+        box-shadow: 0 34px 64px -30px rgba(36, 26, 34, 0.3);
       }
       .ftext {
         flex: 1;
