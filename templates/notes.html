@@ -1,12 +1,9 @@
 {% extends layout %} {% block content %}
 <div class="list">
-  {% if not notes %}
+  {% for n in notes %}
+  <div class="row col"><span class="m">{{ (n.plain or '')[:80] }}</span><span>{{ n.body }}</span></div>
+  {% else %}
   <div class="empty">Tap a paragraph to highlight, then write a note.</div>
-  {% else %}{% for n in notes %}
-  <div class="row col">
-    <span class="m">{{ n['plain'][:80] if n['plain'] }}</span>
-    <span>{{ n['body'] }}</span>
-  </div>
-  {% endfor %}{% endif %}
+  {% endfor %}
 </div>
 {% endblock %}

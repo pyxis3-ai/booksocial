@@ -1,12 +1,9 @@
 <button
-  class="btn {{ 'liked' if liked }}"
+  class="btn {{ 'liked' if state.liked }}"
   hx-post="{{ url_for('like', bid=bid) }}"
   hx-target="this"
   hx-swap="outerHTML"
-  aria-label="Like{% if like_count %}, {{ like_count }}{% endif %}"
+  aria-label="Like{% if state.like_count %}, {{ state.like_count }}{% endif %}"
 >
-  {% if liked %}{% include "icons/heart-filled.svg" %}{% else %}{% include
-  "icons/heart.svg" %}{% endif %}{% if like_count %}<span class="count"
-    >{{ like_count }}</span
-  >{% endif %}
+  {% include "icons/heart-filled.svg" if state.liked else "icons/heart.svg" %}{% if state.like_count %}<span class="count">{{ state.like_count }}</span>{% endif %}
 </button>

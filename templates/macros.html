@@ -1,0 +1,23 @@
+{% macro link(href, icon, label, cls="btn") %}<a class="{{ cls }}" href="{{ href }}" aria-label="{{ label }}" {{kwargs|xmlattr}}
+  >{% include "icons/" ~ icon ~ ".svg" %}{% if caller %}{{ caller() }}{% endif %}</a
+>{% endmacro %} {% macro submit(icon, label) %}
+<button class="btn primary" type="submit" aria-label="{{ label }}" {{kwargs|xmlattr}}>{% include "icons/" ~ icon ~ ".svg" %}</button>
+{% endmacro %} {% macro chat_form(action, list, placeholder) %}
+<form class="bar foot" hx-post="{{ action }}" hx-target="#{{ list }}" hx-swap="beforeend" hx-on::after-request="this.reset();const m=document.getElementById('{{ list }}');m.scrollTop=m.scrollHeight">
+  <input class="input" name="body" placeholder="{{ placeholder }}" required maxlength="2000" {{kwargs|xmlattr}} />
+  {{ submit("send", "Send") }}
+</form>
+{% endmacro %} {% macro face(src, name) %}{% if src %}<img src="{{ src }}" alt="" />{% else %}{{ name[0]|upper }}{% endif %}{% endmacro %} {% macro user_row(user, page="profile") %}
+<a class="row tap" href="{{ url_for(page, username=user.username) }}">
+  <span class="avatar">{{ face(user.avatar, user.username) }}</span>
+  <span class="grow"
+    ><b>{{ user.display_name or user.username }}</b>
+    <div class="m">@{{ user.username }}</div></span
+  >
+</a>
+{% endmacro %} {% macro cover(b) %} {% if b.cover %}<img src="{{ b.cover }}" alt="" />{% else %}
+<div class="gen" style="background:{{ cover_gradient(b.id) }}"></div>
+<span class="gen-text" aria-hidden="true"><span class="gt">{{ b.caption|title_part }}</span>{% if b.caption|author_part %}<span class="ga">{{ b.caption|author_part }}</span>{% endif %}</span>
+{% endif %} {% endmacro %} {% macro progress(b) %} {% if b.progress_idx and b.para_count %}
+<span class="prog" style="width:{{ [b.progress_idx * 100 // b.para_count, 100]|min }}%"></span>
+{% endif %} {% endmacro %}

@@ -1,42 +1,24 @@
-{% extends layout %} {% block content %}
+{% extends layout %} {% from "macros.html" import face, link %} {% block content %}
 <div class="list">
-  {% if not convs %}
-  <div class="empty">No messages yet. Open a profile and tap “Message”.</div>
-  {% else %}{% for c in convs %}
-  <div class="row tap swipe-row" id="conv-{{ c['other']['username'] }}">
-    <a
-      class="grow"
-      href="{{ url_for('dm', username=c['other']['username']) }}"
-      style="
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        text-decoration: none;
-        color: inherit;
-      "
-    >
-      <span class="avatar"
-        >{% if c['other']['avatar'] %}<img
-          src="{{ c['other']['avatar'] }}"
-          alt=""
-        />{% else %}{{ c['other']['username'][0]|upper }}{% endif %}</span
-      >
+  {% for c in convs %}
+  <div class="row tap swipe-row" id="conv-{{ c.username }}">
+    <a class="grow" href="{{ url_for('dm', username=c.username) }}" style="display: flex; align-items: center; gap: 12px">
+      <span class="avatar">{{ face(c.avatar, c.username) }}</span>
       <span class="grow">
-        <b>{{ c['other']['display_name'] or c['other']['username'] }}</b>
-        {% if c['last_body'] %}
-        <div class="m">{{ c['last_body'][:60] }}</div>
+        <b>{{ c.display_name or c.username }}</b>
+        {% if c.last_body %}
+        <div class="m">{{ c.last_body[:60] }}</div>
         {% endif %}
       </span>
       <span class="meta">
-        <span class="m">{{ c['updated_at']|ago }}</span>
-        {% if c['unread'] %}<span class="badge">{{ c['unread'] }}</span>{% endif
-        %}
+        <span class="m">{{ c.updated_at|ago }}</span>
+        {% if c.unread %}<span class="badge">{{ c.unread }}</span>{% endif %}
       </span>
     </a>
     <button
       class="row-del"
-      hx-delete="{{ url_for('dm_delete', username=c['other']['username']) }}"
-      hx-target="#conv-{{ c['other']['username'] }}"
+      hx-delete="{{ url_for('dm_delete', username=c.username) }}"
+      hx-target="#conv-{{ c.username }}"
       hx-swap="outerHTML"
       hx-confirm="Delete this conversation?"
       aria-label="Delete conversation"
@@ -44,9 +26,8 @@
       {% include "icons/trash.svg" %}
     </button>
   </div>
-  {% endfor %}{% endif %}
+  {% else %}
+  <div class="empty">No messages yet. Open a profile and tap “Message”.</div>
+  {% endfor %}
 </div>
-<a class="fab" href="{{ url_for('dms_new') }}" aria-label="New message"
-  >{% include "icons/pencil.svg" %}</a
->
-{% endblock %}
+{{ link(url_for('dms_new'), "pencil", "New message", "fab") }} {% endblock %}

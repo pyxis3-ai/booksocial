@@ -1,18 +1,7 @@
-{% extends layout %} {% block content %}
+{% extends layout %} {% from "macros.html" import user_row %} {% block content %}
 <div class="list">
-  {% if not users %}
+  {% for user in users %}{{ user_row(user) }}{% else %}
   <div class="empty">{{ empty }}</div>
-  {% else %}{% for usr in users %}
-  <a class="row tap" href="{{ url_for('profile', username=usr['username']) }}">
-    <span class="avatar"
-      >{% if usr['avatar'] %}<img src="{{ usr['avatar'] }}" alt="" />{% else
-      %}{{ usr['username'][0]|upper }}{% endif %}</span
-    >
-    <span class="grow">
-      <b>{{ usr['display_name'] or usr['username'] }}</b>
-      <div class="m">@{{ usr['username'] }}</div>
-    </span>
-  </a>
-  {% endfor %}{% endif %}
+  {% endfor %}
 </div>
 {% endblock %}
