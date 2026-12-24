@@ -135,7 +135,7 @@ In production, put booksocial behind a proxy that sets `Remote-User` and point `
 **What can I upload?**
 EPUB files - `ebooklib` parses them into chapters and paragraphs, extracts the cover, and localizes images.
 
-**How does login work?**
+**How does sign-in work?**
 Identity comes from reverse-proxy headers (`Remote-User` / `Remote-Email`); locally, `DEV_MODE` picks the user from `?as=`.
 
 **Is uploaded content sanitized?**
