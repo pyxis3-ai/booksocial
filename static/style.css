@@ -66,6 +66,10 @@ svg {
   outline-offset: 2px;
   border-radius: 4px;
 }
+a:hover,
+button:not(:disabled):hover {
+  opacity: 0.75;
+}
 button:active,
 a:active {
   transform: scale(0.96);
