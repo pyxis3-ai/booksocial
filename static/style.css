@@ -20,24 +20,6 @@
   --serif: "Source Serif 4", Georgia, serif;
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #1c1714;
-    --bg-elevated: #262019;
-    --bg-overlay: #322a22;
-    --fg: #efe7da;
-    --fg-muted: #a89b8a;
-    --fg-tertiary: #7a6e5f;
-    --separator: rgba(255, 255, 255, 0.12);
-    --rule: rgba(255, 255, 255, 0.07);
-    --hover: rgba(255, 255, 255, 0.04);
-    --accent: #e8895d;
-    --link: #5ac8fa;
-    --red: #ff6b5e;
-    --bar-bg: rgba(28, 23, 20, 0.82);
-    --grad: linear-gradient(135deg, #fdcb6e, #e8895d);
-  }
-}
 * {
   box-sizing: border-box;
 }
