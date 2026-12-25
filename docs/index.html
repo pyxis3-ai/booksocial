@@ -419,7 +419,7 @@
             <a href="https://github.com/pyxis3-ai/booksocial" style="color: var(--rose)">see the code</a>.
           </p>
           <p style="margin-top: 16px">
-            <a class="donate" href="https://donate.stripe.com/3cI6oI7Gh1PG0eV8MJ5kk00">☕ Support development</a>
+            <a class="donate" href="https://oss.pyxis3.ai/#support">☕ Support development</a>
           </p>
         </div>
       </section>
@@ -429,7 +429,7 @@
         <span>booksocial - social reading, MIT</span>
         <nav aria-label="Footer">
           <a href="https://app.booksocial.pyxis3.ai">Open app</a> &nbsp; <a href="https://github.com/pyxis3-ai/booksocial">GitHub</a> &nbsp;
-          <a href="https://donate.stripe.com/3cI6oI7Gh1PG0eV8MJ5kk00">Donate</a>
+          <a href="https://oss.pyxis3.ai/#support">Donate</a>
         </nav>
       </div>
     </footer>
@@ -441,7 +441,7 @@
         const query = new URLSearchParams(location.search);
         const cid = query.get("cid") || "";
         const utm = Object.entries(Object.fromEntries([...query].filter(([key]) => key.startsWith("utm_"))));
-        const KINDS = { open_app: /app\.booksocial\.pyxis3\.ai/i, donate: /stripe\.com|donate/i, github: /github\.com\/pyxis3-ai\/booksocial/i };
+        const KINDS = { open_app: /app\.booksocial\.pyxis3\.ai/i, donate: /oss\.pyxis3\.ai\/#support/i, github: /github\.com\/pyxis3-ai\/booksocial/i };
         function track(name) {
           try {
             navigator.sendBeacon("/api/event", new Blob([JSON.stringify({ host, name, value: 0, cid })], { type: "application/json" }));

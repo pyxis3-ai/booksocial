@@ -153,5 +153,4 @@ Contributions are welcome - please read the [AI Contribution Policy](https://git
 
 Free and open-source. If it's useful, you can support development - pay what you like, once or monthly:
 
-[![Donate once](https://img.shields.io/badge/%20Donate%20once-pay%20what%20you%20like-635bff?logo=stripe&logoColor=white&style=flat-square)](https://donate.stripe.com/3cI6oI7Gh1PG0eV8MJ5kk00)
-[![Sponsor monthly](https://img.shields.io/badge/%20Sponsor%20monthly-recurring-56c4e6?logo=stripe&logoColor=white&style=flat-square)](https://buy.stripe.com/00wbJ2f8J51S9Pv1kh5kk01)
+[![Support: pay what you like, once or monthly](https://img.shields.io/badge/%20Support-pay%20what%20you%20like%2C%20once%20or%20monthly-635bff?logo=stripe&logoColor=white&style=flat-square)](https://oss.pyxis3.ai/#support)
