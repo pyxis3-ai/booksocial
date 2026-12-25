@@ -1321,7 +1321,7 @@ body:has(.bar.foot) .bar.tab {
     text-decoration-line: underline;
   }
   :is(a[class][href], button:not(:disabled), summary, [role="button"]:not([aria-disabled="true"]), [role="option"]):hover {
-    box-shadow: inset 0 0 0 100vmax color-mix(in srgb, black 8%, transparent);
+    box-shadow: inset 0 0 0 100vmax color-mix(in srgb, black 5%, transparent);
   }
   :is(.card, .strip-tile, .grid-cell, select:not(:disabled), textarea:not(:disabled), input:not(:disabled, [type="checkbox"], [type="radio"], [type="range"])):hover {
     box-shadow: 0 0 0 1px color-mix(in srgb, black 35%, transparent);
