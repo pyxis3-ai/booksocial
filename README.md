@@ -7,6 +7,7 @@
 
 Swipe through book passages the way you scroll reels - and the moment one hooks you, tap and you're reading. Upload an EPUB and it becomes a post: a cover, a caption, and the book itself, parsed into chapters and paragraphs you read right in the feed. Then the social layer kicks in: follow people, like and save, highlight passages, leave notes, start book clubs, and DM. A small, self-hosted Flask app.
 
+[![Live](https://img.shields.io/badge/live-booksocial.pyxis3.ai-c0304d?style=flat-square)](https://booksocial.pyxis3.ai)
 ![License: MIT](https://img.shields.io/badge/License-MIT-3da639.svg?style=flat-square)
 ![Flask](https://img.shields.io/badge/Flask-000?logo=flask&logoColor=fff&style=flat-square)
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=fff&style=flat-square)
