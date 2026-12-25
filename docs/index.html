@@ -27,7 +27,6 @@
         --rose: #c0304d;
         --rose-deep: #a32640;
         --rose-soft: #f6c9d1;
-        --gold-soft: #f6dfae;
         --serif: "Fraunces", Georgia, serif;
         --sans: "Inter", system-ui, sans-serif;
       }
@@ -69,13 +68,6 @@
         margin: 0 auto;
         padding: 0 24px;
       }
-      .eyebrow {
-        font-size: 12px;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        color: var(--rose);
-        font-weight: 600;
-      }
       h1,
       h2,
       h3 {
@@ -85,14 +77,6 @@
 
       .hero {
         padding: 78px 0 36px;
-      }
-      .hero::before {
-        content: "";
-        position: absolute;
-        inset: 0 0 auto;
-        height: 480px;
-        z-index: -1;
-        background: radial-gradient(60% 70% at 20% 10%, rgba(224, 86, 110, 0.1), transparent 70%), radial-gradient(50% 60% at 90% 0, rgba(232, 176, 75, 0.12), transparent 70%);
       }
       .hero-grid {
         display: grid;
@@ -161,7 +145,6 @@
       .hero img {
         width: 300px;
         max-width: 100%;
-        box-shadow: 0 36px 70px -34px rgba(36, 26, 34, 0.3);
       }
 
       section {
@@ -198,7 +181,7 @@
       }
       .donate {
         gap: 9px;
-        background: linear-gradient(90deg, var(--rose-soft), var(--gold-soft));
+        background: var(--rose-soft);
         color: var(--text);
         padding: 12px 22px;
         font-weight: 700;
@@ -233,7 +216,6 @@
         flex: none;
         width: 240px;
         margin: 0 4px;
-        box-shadow: 0 34px 64px -30px rgba(36, 26, 34, 0.3);
       }
       .ftext {
         flex: 1;
@@ -277,7 +259,6 @@
       <div class="wrap hero-grid">
         <div>
           <div class="brand">booksocial</div>
-          <span class="eyebrow">your books, your people, your server</span>
           <h1>Doomscrolling, but you <em>finish books.</em></h1>
           <p class="lede">
             Swipe through book passages the way you scroll reels - and the moment one hooks you, tap and you're reading. Upload an EPUB and it becomes a post you read right in the feed; then follow
