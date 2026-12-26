@@ -1,7 +1,7 @@
 {% extends layout %} {% block content %}
 <div class="list">
   {% for n in notes %}
-  <div class="row col"><span class="m">{{ (n.plain or '')[:80] }}</span><span>{{ n.body }}</span></div>
+  <div class="row col"><span class="noted">{{ (n.plain or '')|truncate(120) }}</span><span>{{ n.body }}</span></div>
   {% else %}
   <div class="empty">Tap a paragraph to highlight, then write a note.</div>
   {% endfor %}

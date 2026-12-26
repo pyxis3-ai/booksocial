@@ -3,7 +3,7 @@
   {% if not clubs %}
   <div class="empty">You're not in any clubs yet. Open a book and tap “Start club”, or browse public clubs.</div>
   {% endif %} {% for group in (clubs, public_clubs) %} {% if group and loop.last %}
-  <div class="strip-h" style="margin-top: 18px">Discover</div>
+  <div class="res-h">Discover</div>
   {% endif %} {% for c in group %}
   <a class="row tap" href="{{ url_for('club', cid=c.id) }}">
     <span class="strip-tile" style="flex: 0 0 44px; height: 60px; aspect-ratio: auto; border-radius: 4px">{% if c.cover %}<img src="{{ c.cover }}" alt="" />{% endif %}</span>

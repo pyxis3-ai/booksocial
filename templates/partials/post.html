@@ -7,7 +7,7 @@
       <b>{{ b.owner_username }}</b>
       {% if b.repost_of %}<span class="time">reposted</span>{% elif b.para_count %}<span class="time">{{ read_time(b.para_count) }}</span>{% endif %}
     </span>
-    {% if b.quote %}<span class="quote">{{ b.quote }}</span>{% endif %} {% if b.caption %}<span class="foot">{{ b.caption }}</span>{% endif %} {{ progress(b) }}
+    {% if b.quote %}<span class="quote">{{ b.quote }}</span>{% endif %} {% if b.cover and b.caption %}<span class="foot">{{ b.caption }}</span>{% endif %} {{ progress(b) }}
   </a>
   <div class="actions">
     {% include "partials/like_btn.html" %} {% set n = b.comment_count %} {% call link(url_for('book_comments', bid=bid), "comment", "Comments, %d"|format(n) if n else "Comments") %}{% if n %}<span
@@ -15,7 +15,7 @@
       >{{ n }}</span
     >{% endif %}{% endcall %}
     <form method="post" action="{{ url_for('book_repost', bid=bid) }}" style="margin: 0; display: inline-flex">
-      <button class="btn" type="submit" aria-label="Repost">{% include "icons/repost.svg" %}</button>
+      <button class="btn {{ 'reposted' if b.reposted }}" type="submit" aria-label="{{ 'Undo repost' if b.reposted else 'Repost' }}">{% include "icons/repost.svg" %}</button>
     </form>
     {% include "partials/share_btn.html" %}
     <span class="grow"></span>

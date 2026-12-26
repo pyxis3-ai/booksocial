@@ -2,12 +2,12 @@
 <div class="list">
   {% for c in convs %}
   <div class="row tap swipe-row" id="conv-{{ c.username }}">
-    <a class="grow" href="{{ url_for('dm', username=c.username) }}" style="display: flex; align-items: center; gap: 12px">
+    <a class="grow" href="{{ url_for('dm', username=c.username) }}">
       <span class="avatar">{{ face(c.avatar, c.username) }}</span>
       <span class="grow">
         <b>{{ c.display_name or c.username }}</b>
         {% if c.last_body %}
-        <div class="m">{{ c.last_body[:60] }}</div>
+        <div class="m last">{{ c.last_body }}</div>
         {% endif %}
       </span>
       <span class="meta">

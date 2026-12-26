@@ -1,18 +1,19 @@
 {% extends layout %} {% from "macros.html" import user_row %} {% block content %}
-<div class="searchbar">
+<div class="bar">
   <input
-    class="search"
+    class="input pill"
     name="q"
     value="{{ q }}"
     placeholder="Search people"
     autocomplete="off"
     hx-get="{{ url_for('dms_new') }}"
     hx-trigger="input changed delay:250ms"
-    hx-target="#peoplelist"
+    hx-target="next .people"
+    hx-select=".people"
     hx-swap="outerHTML"
   />
 </div>
-<div id="peoplelist" class="list">
+<div class="list people">
   {% for user in users %}{{ user_row(user, "dm") }}{% else %}
   <div class="empty">{{ "No matches." if q else "Follow people to start a conversation, or search above." }}</div>
   {% endfor %}

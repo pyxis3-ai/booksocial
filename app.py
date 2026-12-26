@@ -249,7 +249,9 @@ def hydrate(rows):
     ids = [r["id"] for r in visible]
     st = social_state(ids, g.user)
     progress = dict(map(tuple, fetch(f"SELECT book_id, paragraph_idx FROM reading_progress WHERE user_id=? AND book_id IN ({marks(ids)})", ctx["uid"], *ids)))
-    return [{**dict(r), **st[r["id"]], "progress_idx": progress.get(r["id"], 0)} for r in visible]
+    shown = {r["repost_of"] or r["id"] for r in visible}
+    reposted = {r[0] for r in fetch(f"SELECT repost_of FROM books WHERE owner_id=? AND repost_of IN ({marks(shown)})", ctx["uid"], *shown)}
+    return [{**dict(r), **st[r["id"]], "progress_idx": progress.get(r["id"], 0), "reposted": (r["repost_of"] or r["id"]) in reposted} for r in visible]
 
 def posts(rest, *args): return hydrate(fetch(f"SELECT {BOOK_COLS} {BOOKS} {rest}", *args))
 
@@ -378,15 +380,16 @@ def book_edit(bid):
 @app.post("/books/<int:bid>/delete")
 def book_delete(bid):
     own_book(bid)
-    run("DELETE FROM books WHERE id=?", bid)
+    run("DELETE FROM books WHERE ? IN (id, repost_of)", bid)
     return ("", 200) if htmx() else redirect(url_for("home"))
 
 @app.post("/books/<int:bid>/repost")
 def book_repost(bid):
     u = need()
     src = _viewable(bid)
-    run("INSERT INTO books(owner_id, caption, cover, repost_of, quote) VALUES(?,?,?,?,?)",
-        u["id"], src["caption"], src["cover"], bid, field("quote") or None)
+    if not run("DELETE FROM books WHERE owner_id=? AND repost_of=?", u["id"], bid).rowcount:
+        run("INSERT INTO books(owner_id, caption, cover, repost_of, quote) VALUES(?,?,?,?,?)",
+            u["id"], src["caption"], src["cover"], bid, field("quote") or None)
     return redirect(url_for("home"))
 
 @app.get("/u/<username>/<any(followers,following):rel>")
@@ -417,14 +420,6 @@ def club_delete(cid):
 def dm_delete(username):
     run("DELETE FROM conversations WHERE user_a=? AND user_b=?", *sorted((need()["id"], user_or_404(username)["id"])))
     return ("", 200) if htmx() else redirect(url_for("dms"))
-
-def mark_all_read(uid):
-    run("UPDATE notifications SET read_at=datetime('now') WHERE user_id=? AND read_at IS NULL", uid)
-
-@app.post("/notifications/read_all")
-def notifications_read_all():
-    mark_all_read(need()["id"])
-    return redirect(url_for("notifications"))
 
 @app.get("/tag/<tag>")
 def tag_page(tag):
@@ -468,7 +463,7 @@ def club(cid):
             run("INSERT INTO club_messages(club_id, user_id, body) VALUES(?,?,?)", cid, u["id"], body)
             if htmx(): return render_template("partials/club_msg.html", m={"user_id": u["id"], "username": u["username"], "body": body}, me_id=u["id"])
         return redirect(url_for("club", cid=cid))
-    msgs = fetch("SELECT m.*, u.username FROM club_messages m JOIN users u ON u.id=m.user_id WHERE m.club_id=? ORDER BY m.id LIMIT 200", cid)
+    msgs = fetch("SELECT m.*, u.username FROM club_messages m JOIN users u ON u.id=m.user_id WHERE m.club_id=? ORDER BY m.id DESC LIMIT 200", cid)[::-1]
     members = one("SELECT COUNT(*) FROM club_members WHERE club_id=?", cid)[0]
     return render_template("club.html", info=info, msgs=msgs, members=members, is_member=is_member, cid=cid, me_id=u["id"])
 
@@ -483,7 +478,7 @@ def book_read(bid):
     progress = one("SELECT paragraph_idx FROM reading_progress WHERE user_id=? AND book_id=?", *mine)
     highlights = {r[0] for r in fetch("SELECT paragraph_idx FROM highlights WHERE user_id=? AND book_id=?", *mine)}
     notes = dict(map(tuple, fetch("SELECT paragraph_idx, body FROM notes WHERE user_id=? AND book_id=?", *mine)))
-    return render_template("reader.html", bid=bid, paragraphs=paragraphs, start=progress[0] if progress else 0, highlights=highlights, notes=notes, state=post_state(bid))
+    return render_template("reader.html", bid=bid, paragraphs=paragraphs, start=request.args.get("p", progress[0] if progress else 0, type=int), highlights=highlights, notes=notes, state=post_state(bid))
 
 @app.post("/books/<int:bid>/progress")
 def save_progress(bid):
@@ -513,7 +508,6 @@ def note(bid, idx):
 
 @app.get("/books/<int:bid>/toc")
 def book_toc(bid):
-    need()
     _viewable(bid)
     chapters = fetch("SELECT c.title, MIN(p.idx) AS first_idx FROM chapters c JOIN paragraphs p ON p.chapter_id=c.id WHERE c.book_id=? GROUP BY c.id ORDER BY c.idx", bid)
     return render_template("toc.html", bid=bid, chapters=chapters)
@@ -569,7 +563,7 @@ def book_comments(bid):
 def notifications():
     uid = need()["id"]
     rows = fetch("SELECT n.*, a.username AS actor_name, a.avatar AS actor_avatar, b.caption AS book_caption FROM notifications n JOIN users a ON a.id=n.actor_id LEFT JOIN books b ON b.id=n.book_id WHERE n.user_id=? ORDER BY n.created_at DESC LIMIT 60", uid)
-    mark_all_read(uid)
+    run("UPDATE notifications SET read_at=datetime('now') WHERE user_id=? AND read_at IS NULL", uid)
     return render_template("notifications.html", items=rows)
 
 @app.get("/dms/new")
@@ -631,11 +625,12 @@ def search():
 def uploaded(kind, name):
     return send_from_directory(UP[kind] if kind in UP else abort(404), name)
 
-@app.errorhandler(401)
-@app.errorhandler(403)
-@app.errorhandler(404)
-def _err(e):
-    return render_template("error.html", code=e.code, msg={401:"Sign in.",403:"Not yours.",404:"Not found."}[e.code]), e.code
+ERRORS = {400: "That didn't work. Check the text or file and try again.", 401: "Sign in to continue.", 403: "You don't have access to this.",
+          404: "Not found.", 413: "That file is over 64 MB.", 500: "Something went wrong."}
+
+def _err(e): return render_template("error.html", code=e.code, msg=ERRORS[e.code]), e.code
+
+for code in ERRORS: app.register_error_handler(code, _err)
 
 if __name__ == "__main__":
     app.run(host=os.environ.get("HOST", "127.0.0.1"), port=int(os.environ.get("PORT", 5050)), debug=DEV)

@@ -1,6 +1,6 @@
 {% extends layout %} {% from "macros.html" import submit %} {% block content %}
 <form id="ep" method="post" action="{{ url_for('book_edit', bid=book.id) }}">
-  <textarea class="md" name="body_md" autofocus>{{ body }}</textarea>
+  <textarea class="md" name="body_md" required autofocus>{{ body }}</textarea>
 </form>
 <div class="bar foot">
   <button class="btn danger" hx-post="{{ url_for('book_delete', bid=book.id) }}" hx-confirm="Delete this post?" hx-on::after-request="closeSheet();location.assign('/')" aria-label="Delete post">

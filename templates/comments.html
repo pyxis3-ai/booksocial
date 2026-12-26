@@ -7,22 +7,21 @@
 {% if g.user %}
 <form
   class="bar foot"
-  id="cf"
   hx-post="{{ url_for('add_comment', bid=bid) }}"
-  hx-target=".clist"
+  hx-target="previous .clist"
   hx-swap="beforeend"
-  hx-on::after-request="this.reset();document.getElementById('parent').value='';document.querySelector('.clist .empty')?.remove()"
+  hx-on::after-request="if(event.detail.successful){this.reset();this.elements.parent_id.value='';this.previousElementSibling.querySelector('.empty')?.remove()}"
 >
-  <input type="hidden" name="parent_id" id="parent" />
-  <input class="input" name="body" id="cbody" placeholder="Add a comment…" required maxlength="500" autofocus />
+  <input type="hidden" name="parent_id" />
+  <input class="input" name="body" placeholder="Add a comment…" required maxlength="500" autofocus />
   {{ submit("send", "Post") }}
 </form>
 <script>
-  function reply(cid, name) {
-    document.getElementById("parent").value = cid;
-    const i = document.getElementById("cbody");
-    i.value = "@" + name + " " + i.value.replace(/^@\S+\s*/, "");
-    i.focus();
+  function reply(button, cid, name) {
+    const { parent_id, body } = button.closest(".clist").nextElementSibling.elements;
+    parent_id.value = cid;
+    body.value = "@" + name + " " + body.value.replace(/^@\S+\s*/, "");
+    body.focus();
   }
 </script>
 {% endif %} {% endblock %}

@@ -1,10 +1,6 @@
 {% extends layout %} {% from "macros.html" import face %} {% block content %}
 <div class="list">
-  {% if items %}
-  <form method="post" action="{{ url_for('notifications_read_all') }}" style="display: flex; justify-content: flex-end; padding: 6px 10px; border-bottom: 1px solid var(--rule); margin: 0">
-    <button class="btn" type="submit" aria-label="Mark all as read">{% include "icons/check-double.svg" %}</button>
-  </form>
-  {% endif %} {% for n in items %}
+  {% for n in items %}
   <a class="row tap notif{{ ' unread' if not n.read_at }}" href="{{ url_for('book_read', bid=n.book_id) if n.book_id else url_for('profile', username=n.actor_name) }}">
     <span class="avatar">{{ face(n.actor_avatar, n.actor_name) }}</span>
     <span class="grow">

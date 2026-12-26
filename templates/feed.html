@@ -1,6 +1,6 @@
 {% extends layout %} {% from "macros.html" import cover, face, link, progress %} {% block content %} {% if continuing %}
-<div class="strip">
-  <div class="strip-h">Continue reading</div>
+<div>
+  <div class="res-h">Continue reading</div>
   <div class="strip-row">
     {% for b in continuing %}
     <div class="strip-tile" id="strip-{{ b.id }}">

@@ -22,6 +22,15 @@
     <script>
       for (const type of ["gesturestart", "gesturechange", "gestureend"]) document.addEventListener(type, (e) => e.preventDefault(), { passive: false });
       addEventListener("error", (e) => e.target.tagName === "IMG" && (e.target.style.display = "none"), true);
+      const signIn = {{ sso_login|tojson }};
+      function notice(text) {
+        toast.innerHTML = "<span class=toast>" + text + "</span>";
+        setTimeout(() => (toast.innerHTML = ""), 2500);
+      }
+      const failed = () => notice("Something went wrong, try again");
+      const toEnd = (list) => list.lastElementChild?.scrollIntoView({ block: "end" });
+      addEventListener("htmx:responseError", (e) => (e.detail.xhr.status === 401 ? location.assign(signIn) : failed()));
+      addEventListener("htmx:sendError", failed);
     </script>
   </head>
   <body>
@@ -61,31 +70,25 @@
       const S = document.getElementById("sheets"),
         Sh = S.querySelector(".sheet"),
         Sb = S.querySelector(".sheet-body"),
-        Hd = S.querySelector(".handle"),
-        stk = [];
+        Hd = S.querySelector(".handle");
       let cleanT, dr;
       function openSheet(u) {
         clearTimeout(cleanT);
-        stk.push(u);
-        load(u);
         S.classList.add("open");
         S.setAttribute("aria-hidden", "false");
-      }
-      function load(u) {
         fetch(u, { headers: { "HX-Request": "true" } })
           .then((r) => r.text())
           .then((h) => {
+            Sb.scrollTop = 0;
             Sb.replaceChildren(document.createRange().createContextualFragment(h));
             window.htmx?.process(Sb);
-            Sb.scrollTop = 0;
+          })
+          .catch(() => {
+            closeSheet();
+            failed();
           });
       }
-      function popSheet() {
-        stk.pop();
-        stk.length ? load(stk.at(-1)) : closeSheet();
-      }
       function closeSheet() {
-        stk.length = 0;
         S.classList.remove("open");
         S.setAttribute("aria-hidden", "true");
         clearTimeout(cleanT);
@@ -97,11 +100,7 @@
       function share(bid) {
         const url = location.origin + "/books/" + bid;
         if (navigator.share) navigator.share({ url });
-        else
-          navigator.clipboard.writeText(url).then(() => {
-            toast.innerHTML = "<span class=toast>Copied</span>";
-            setTimeout(() => (toast.innerHTML = ""), 1500);
-          });
+        else navigator.clipboard.writeText(url).then(() => notice("Copied"), failed);
       }
       const pointerY = (e) => (e.touches?.[0] ?? e).clientY;
       function pd(e) {
@@ -137,7 +136,7 @@
       addEventListener("mouseup", pu);
       S.querySelector(".backdrop").addEventListener("click", closeSheet);
       addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && stk.length) closeSheet();
+        if (e.key === "Escape" && S.classList.contains("open")) closeSheet();
       });
       document.addEventListener("click", (e) => {
         const a = e.target.closest("a[href]:not([target], [data-direct])");

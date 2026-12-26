@@ -3,9 +3,5 @@
   <a class="avatar" href="{{ url_for('profile', username=other.username) }}">{{ face(other.avatar, other.username) }}</a>
   <b>{{ other.display_name or other.username }}</b>
 </div>
-<div class="msgs" id="msgs">{% for m in msgs %}{% include "partials/message.html" %}{% endfor %}</div>
-{{ chat_form(url_for('dm', username=other.username), "msgs", "Message…", autofocus="") }}
-<script>
-  msgs.scrollTop = msgs.scrollHeight;
-</script>
-{% endblock %}
+<div class="msgs">{% for m in msgs %}{% include "partials/message.html" %}{% endfor %}</div>
+{{ chat_form(url_for('dm', username=other.username), "Message…", autofocus="") }} {% endblock %}

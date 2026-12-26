@@ -1,15 +1,15 @@
 {% from "macros.html" import cover, face, user_row %} {% if not q %} {% if users %}
-<div class="strip-h">People</div>
+<div class="res-h">People</div>
 <div class="strip-row">
   {% for u in users %}<a class="person-tile" href="{{ url_for('profile', username=u.username) }}"
     ><span class="avatar lg">{{ face(u.avatar, u.username) }}</span><span class="pt-name">{{ u.display_name or u.username }}</span></a
   >{% endfor %}
 </div>
 {% endif %} {% if tags %}
-<div class="strip-h" style="margin-top: 18px">Tags</div>
+<div class="res-h">Tags</div>
 <div class="tagcloud">{% for t in tags %}<a class="chip" href="{{ url_for('tag_page', tag=t.tag) }}">#{{ t.tag }}</a>{% endfor %}</div>
 {% endif %} {% if books %}
-<div class="strip-h" style="margin-top: 18px">Popular</div>
+<div class="res-h">Popular</div>
 <div class="grid">{% for b in books %}<a href="{{ url_for('book_read', bid=b.id) }}" aria-label="Open">{{ cover(b) }}</a>{% endfor %}</div>
 {% endif %} {% elif not (books or lines or users) %}
 <p class="empty">No matches for “{{ q }}”.<br />Try a name, a title, or a phrase from a book.</p>
@@ -29,7 +29,7 @@
 {% endfor %}{% endif %} {% if lines %}
 <div class="res-h">In the text</div>
 {% for l in lines %}
-<a class="qhit" href="{{ url_for('book_read', bid=l.book_id) }}#p-{{ l.idx }}">
+<a class="qhit" href="{{ url_for('book_read', bid=l.book_id) }}?p={{ l.idx }}">
   <p class="qhit-text">{{ l.s|hlsnippet }}</p>
   <span class="qhit-src">{% if l.caption %}{{ l.caption|title_part }}{% else %}@{{ l.username }}{% endif %} ›</span>
 </a>

@@ -1,6 +1,7 @@
 {% extends layout %} {% block content %}
 <div class="empty">
   <div class="code">{{ code }}</div>
-  {{ msg }} <a class="btn pill" href="{{ url_for('home') }}">Home</a>
+  <p>{{ msg }}</p>
+  {% if code == 401 %}<a class="btn pill" href="{{ sso_login }}">Sign in</a>{% else %}<a class="btn pill" href="{{ url_for('home') }}" data-direct>Home</a>{% endif %}
 </div>
 {% endblock %}

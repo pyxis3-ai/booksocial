@@ -15,5 +15,5 @@
   </form>
   {% endif %}
 </div>
-<div class="msgs" id="cmsgs">{% for m in msgs %}{% include "partials/club_msg.html" %}{% endfor %}</div>
-{{ chat_form(url_for('club', cid=cid), "cmsgs", "Message the club…") if is_member }} {% endblock %}
+<div class="msgs">{% for m in msgs %}{% include "partials/club_msg.html" %}{% endfor %}</div>
+{{ chat_form(url_for('club', cid=cid), "Message the club…") if is_member }} {% endblock %}
